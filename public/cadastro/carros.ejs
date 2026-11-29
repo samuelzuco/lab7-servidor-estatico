@@ -1,0 +1,7 @@
+<link rel="stylesheet" href="/style.css">
+<h1>Carros disponíveis</h1>
+<% lista.forEach(c => { %>
+  <p><%= c.marca %> <%= c.modelo %> (<%= c.ano %>) -
+    <%= c.qtde_disponivel > 0 ? c.qtde_disponivel + ' disponíveis' : 'Esgotado' %></p>
+<% }) %>
+<a href="/">Voltar</a>  

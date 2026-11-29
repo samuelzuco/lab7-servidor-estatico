@@ -1,0 +1,10 @@
+body {
+  background-color: #e8f0fe;      /* COR DO FUNDO */
+  display: flex;                  /* CENTRALIZAÇÃO */
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+form { display: flex; gap: 8px; margin: 8px; justify-content: center; }
+.card { text-align: center; border: 1px solid #aaa; padding: 10px; margin: 10px; }
+.erro { color: red; font-weight: bold; }

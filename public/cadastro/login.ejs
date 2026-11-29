@@ -1,0 +1,9 @@
+<link rel="stylesheet" href="/style.css">
+<h1>Login</h1>
+<% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+<form method="POST" action="/login">
+  <input name="login" placeholder="Login" required>
+  <input name="senha" type="password" placeholder="Senha" required>
+  <button>Entrar</button>
+</form>
+<a href="/cadastro">Criar conta</a>

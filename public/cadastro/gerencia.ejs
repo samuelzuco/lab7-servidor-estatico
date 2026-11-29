@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="/style.css">
+<h1>Gerência de carros</h1>
+
+<h2>Cadastrar novo carro</h2>
+<form method="POST" action="/carros/novo">
+  <input name="marca" placeholder="Marca" required>
+  <input name="modelo" placeholder="Modelo" required>
+  <input name="ano" type="number" placeholder="Ano" required>
+  <input name="qtde_disponivel" type="number" placeholder="Quantidade" required>
+  <button>Cadastrar</button>
+</form>
+
+<h2>Carros</h2>
+<% lista.forEach(c => { %>
+  <div class="card">
+    <!-- ATUALIZAR -->
+    <form method="POST" action="/carros/atualizar/<%= c._id %>">
+      <input name="marca" value="<%= c.marca %>">
+      <input name="modelo" value="<%= c.modelo %>">
+      <input name="ano" type="number" value="<%= c.ano %>">
+      <input name="qtde_disponivel" type="number" value="<%= c.qtde_disponivel %>">
+      <button>Atualizar</button>
+    </form>
+
+    <!-- VENDER -->
+    <% if (c.qtde_disponivel > 0) { %>
+      <form method="POST" action="/carros/vender/<%= c._id %>"><button>Vender</button></form>
+    <% } else { %>
+      <p class="erro">Esgotado</p>
+    <% } %>
+
+    <!-- REMOVER -->
+    <form method="POST" action="/carros/remover/<%= c._id %>"><button>Remover</button></form>
+  </div>
+<% }) %>
